@@ -1,3 +1,4 @@
+
 let button = document.getElementById("myButton");
 let message = document.getElementById("message");
 
@@ -12,11 +13,13 @@ button.addEventListener("click", function() {
     }
 
 });
+
 let themeButton = document.getElementById("themeButton");
 
 themeButton.addEventListener("click", function() {
     document.body.classList.toggle("light-mode");
 });
+
 function updateClock() {
     let now = new Date();
     let time = now.toLocaleTimeString();
@@ -26,6 +29,7 @@ function updateClock() {
 
 setInterval(updateClock, 1000);
 updateClock();
+
 function calculate(operator) {
     let a = Number(document.getElementById("num1").value);
     let b = Number(document.getElementById("num2").value);
@@ -33,13 +37,13 @@ function calculate(operator) {
 
     if (operator === "+") {
         answer = a + b;
-    } 
+    }
     else if (operator === "-") {
         answer = a - b;
-    } 
+    }
     else if (operator === "*") {
         answer = a * b;
-    } 
+    }
     else if (operator === "/") {
         answer = b === 0 ? "Cannot divide by zero!" : a / b;
     }
@@ -62,31 +66,19 @@ document.getElementById("mulButton").addEventListener("click", function() {
 document.getElementById("divButton").addEventListener("click", function() {
     calculate("/");
 });
-document.getElementById("contactForm").addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    let name = document.getElementById("visitorName").value.trim();
-    let email = document.getElementById("visitorEmail").value.trim();
-    let message = document.getElementById("visitorMessage").value.trim();
-
-    let result = document.getElementById("formResult");
-
-    if (name === "" || email === "" || message === "") {
-        result.textContent = "Please fill all fields!";
-    } else {
-        result.textContent = "Thank you, " + name + "! Form completed successfully.";
-    }
-});
+// EmailJS setup
 emailjs.init({
     publicKey: "LHhcJlujDBJ2Qlen5"
 });
+
 document.getElementById("contactForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
     let result = document.getElementById("formResult");
     result.textContent = "Sending...";
 
-    emailjs.sendForm
+    emailjs.sendForm(
         "service_mhsdiuh",
         "template_gnb140v",
         this
